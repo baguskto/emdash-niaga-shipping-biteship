@@ -1,0 +1,82 @@
+{
+	"name": "emdash-niaga-shipping-biteship",
+	"version": "0.1.0",
+	"description": "EmDash Commerce shipping plugin for Biteship: live courier rates, booking, labels and tracking (Indonesia).",
+	"license": "MIT",
+	"author": "Bagus Kurnianto Labamu",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/baguskto/emdash-niaga-shipping-biteship.git"
+	},
+	"homepage": "https://github.com/baguskto/emdash-niaga-shipping-biteship#readme",
+	"bugs": "https://github.com/baguskto/emdash-niaga-shipping-biteship/issues",
+	"keywords": [
+		"emdash",
+		"emdash-plugin",
+		"ecommerce",
+		"indonesia",
+		"niaga",
+		"shipping",
+		"courier",
+		"biteship",
+		"ongkir",
+		"jne",
+		"sicepat",
+		"jnt"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./runtime": {
+			"types": "./dist/plugin.d.ts",
+			"default": "./dist/plugin.js"
+		},
+		"./provider": {
+			"types": "./dist/provider.d.ts",
+			"default": "./dist/provider.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"src",
+		"README.md",
+		"README.id.md",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"typecheck": "tsc -p tsconfig.json",
+		"test": "vitest run",
+		"test:sandbox": "vitest run test/sandbox.test.ts",
+		"prepare": "tsc -p tsconfig.build.json"
+	},
+	"peerDependencies": {
+		"emdash-niaga-commerce-contracts": "^0.1.0",
+		"emdash": ">=1.7.0 <1.9.0"
+	},
+	"peerDependenciesMeta": {
+		"emdash": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/node": "26.6.11",
+		"emdash": "1.7.0",
+		"emdash-niaga-commerce-contracts": "github:baguskto/emdash-niaga-commerce#0532aa99166193698c1e10581c5fefdfa5a52e93&path:/packages/contracts",
+		"typescript": "6.0.3",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"packageManager": "pnpm@11.9.0",
+	"publishConfig": {
+		"access": "public"
+	}
+}
