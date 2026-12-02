@@ -1,9 +1,9 @@
 allowBuilds:
   # Contracts 0.3.0 from GitHub until it is on npm; pnpm builds it on install.
-  emdash-niaga-commerce-contracts@https://codeload.github.com/baguskto/emdash-niaga-commerce/tar.gz/8fab86d4010885f5eef55ed8072dc5a9824c9ca6#path:packages/contracts: true
   esbuild: true
   workerd: true
 minimumReleaseAgeExclude:
+  - emdash-niaga-commerce
   - emdash-niaga-commerce-contracts
   - '@emdash-cms/*'
   - emdash

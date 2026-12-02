@@ -68,7 +68,7 @@
 	"devDependencies": {
 		"@types/node": "26.6.11",
 		"emdash": "1.7.0",
-		"emdash-niaga-commerce-contracts": "github:baguskto/emdash-niaga-commerce#8fab86d4010885f5eef55ed8072dc5a9824c9ca6&path:packages/contracts",
+		"emdash-niaga-commerce-contracts": "^0.3.0",
 		"typescript": "6.0.3",
 		"vitest": "5.1.2"
 	},
