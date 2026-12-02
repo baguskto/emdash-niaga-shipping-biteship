@@ -1,6 +1,6 @@
 {
 	"name": "emdash-niaga-shipping-biteship",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "EmDash Commerce shipping plugin for Biteship: live courier rates, booking, labels and tracking (Indonesia).",
 	"license": "MIT",
 	"author": "Bagus Kurnianto Labamu",
@@ -57,7 +57,7 @@
 		"prepare": "tsc -p tsconfig.build.json"
 	},
 	"peerDependencies": {
-		"emdash-niaga-commerce-contracts": "^0.2.0",
+		"emdash-niaga-commerce-contracts": "^0.3.0",
 		"emdash": ">=1.7.0 <1.9.0"
 	},
 	"peerDependenciesMeta": {
@@ -68,7 +68,7 @@
 	"devDependencies": {
 		"@types/node": "26.6.11",
 		"emdash": "1.7.0",
-		"emdash-niaga-commerce-contracts": "^0.2.0",
+		"emdash-niaga-commerce-contracts": "github:baguskto/emdash-niaga-commerce#8fab86d4010885f5eef55ed8072dc5a9824c9ca6&path:packages/contracts",
 		"typescript": "6.0.3",
 		"vitest": "5.1.2"
 	},

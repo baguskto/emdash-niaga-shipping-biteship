@@ -9,7 +9,6 @@
  * cleans every text it sends, because Biteship answers 406 to markup or emoji.
  */
 import {
-	CONTRACT_VERSION,
 	ProviderError,
 	type Address,
 	type Area,
@@ -36,6 +35,12 @@ import { cleanCourierText, cleanCut } from "./text.js";
 import { DEFAULT_WEBHOOK_HEADER, DELIVERY_ID_HEADER, parseBiteshipWebhook, verifyBiteshipWebhook } from "./webhook.js";
 
 export const PROVIDER_ID = "biteship";
+
+/**
+ * The contract version this adapter was written and tested against. A literal on purpose: reading CONTRACT_VERSION
+ * from the installed contracts package would always match and defeat core's compatibility check.
+ */
+export const BITESHIP_CONTRACT_RANGE = "^0.3.0";
 
 export interface BiteshipOptions {
 	/**
@@ -313,7 +318,7 @@ export function createBiteshipProvider(options: BiteshipOptions = {}): BiteshipP
 		kind: "shipping",
 		id: PROVIDER_ID,
 		label: "Biteship",
-		contract: `^${CONTRACT_VERSION}`,
+		contract: BITESHIP_CONTRACT_RANGE,
 		countries: ["ID"],
 		capabilities,
 		webhookHeaders: [webhookHeader, DELIVERY_ID_HEADER],

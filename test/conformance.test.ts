@@ -3,11 +3,11 @@
  * against an in-memory Biteship API, with and without the label PDF capability. Below it, the Biteship-specific rules
  * the shared suite leaves to each provider.
  */
-import { SHIPMENT_STATUSES, type ProviderRuntime, type ShippingProvider } from "emdash-niaga-commerce-contracts";
+import { isCompatible, SHIPMENT_STATUSES, type ProviderRuntime, type ShippingProvider } from "emdash-niaga-commerce-contracts";
 import { describeShippingProviderConformance } from "emdash-niaga-commerce-contracts/conformance";
 import { describe, expect, it } from "vitest";
 
-import { createBiteshipProvider } from "../src/provider.js";
+import { BITESHIP_CONTRACT_RANGE, createBiteshipProvider } from "../src/provider.js";
 import { BITESHIP_STATUS } from "../src/status.js";
 import { fakeBiteship } from "./fake-biteship.js";
 import { runtime, strictFetch, TEST_KEY, webhook } from "./helpers.js";
@@ -46,6 +46,12 @@ describe("Biteship-specific contract rules", () => {
 		expect(createBiteshipProvider().carrierLabelPdf).toBeUndefined();
 		expect(typeof createBiteshipProvider({ carrierLabelPdf: true }).carrierLabelPdf).toBe("function");
 		expect(createBiteshipProvider().capabilities).toMatchObject({ nativeIdempotency: true, international: false, areaSearch: true, liveRates: true });
+	});
+
+	it("declares the contract range it was tested against, as a literal the registry accepts", () => {
+		expect(BITESHIP_CONTRACT_RANGE).toBe("^0.3.0");
+		expect(createBiteshipProvider().contract).toBe(BITESHIP_CONTRACT_RANGE);
+		expect(isCompatible(BITESHIP_CONTRACT_RANGE)).toBe(true);
 	});
 
 	it("declares the Worker secret names core reads first", () => {

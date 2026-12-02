@@ -1,6 +1,17 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (2 Dec 2026)
+
+### Changed
+
+- Declares contract `^0.3.0` as a literal (`BITESHIP_CONTRACT_RANGE`), for `emdash-niaga-commerce` 0.1.1 and
+  `emdash-niaga-commerce-contracts` 0.3.0. 0.1.0 declared `^` plus the installed `CONTRACT_VERSION`, which always
+  matched whatever contracts a site had, so the registry's version check could never refuse it.
+- No change to the adapter. Biteship's own rules, which the contracts 0.3.0 mock now copies, stay as measured in the
+  sandbox: a second live order with the same `reference_id` is a `conflict` (`reference_id_used`), a cancelled order
+  frees it.
+
+## 0.1.0 (2 Dec 2026)
 
 First version of the Biteship shipping provider for the Niaga commerce plugins, implementing the `ShippingProvider`
 contract 0.1 from `emdash-niaga-commerce-contracts`.

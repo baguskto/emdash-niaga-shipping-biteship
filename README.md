@@ -14,6 +14,7 @@ that calls it (`emdash-niaga-commerce`) is still being built, so a store cannot 
 
 The plugin is a stateless adapter that implements the `ShippingProvider` contract from
 [`emdash-niaga-commerce-contracts`](https://github.com/baguskto/emdash-niaga-commerce/tree/main/packages/contracts).
+Version 0.1.1 declares contract `^0.3.0` (`emdash-niaga-commerce` 0.1.1); 0.1.0 is for contract 0.2 (core 0.1.0).
 The commerce core owns every row and decision: it caches rates, claims a booking before calling `book()`, stores the
 shipment, and moves the order on webhooks. The adapter only talks to Biteship through the `fetch`, credentials and
 settings the core hands it. It never imports `cloudflare:workers` and never touches D1, so the same code runs in a

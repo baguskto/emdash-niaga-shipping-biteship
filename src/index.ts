@@ -1,5 +1,6 @@
 export { niagaShippingBiteship, PLUGIN_ID, PLUGIN_VERSION, type BiteshipPluginOptions } from "./descriptor.js";
 export {
+	BITESHIP_CONTRACT_RANGE,
 	biteshipItems,
 	bookingFromOrder,
 	courierPhone,

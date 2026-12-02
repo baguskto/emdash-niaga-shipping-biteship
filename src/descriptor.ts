@@ -7,7 +7,7 @@ import type { PluginDescriptor } from "emdash";
 import type { BiteshipOptions } from "./provider.js";
 
 export const PLUGIN_ID = "niaga-shipping-biteship";
-export const PLUGIN_VERSION = "0.1.0";
+export const PLUGIN_VERSION = "0.1.1";
 
 /** Options given in astro.config.mjs. Only build-time facts: secrets and store data live in settings. */
 export type BiteshipPluginOptions = Omit<BiteshipOptions, "baseUrl">;

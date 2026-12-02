@@ -14,6 +14,7 @@ memanggilnya (`emdash-niaga-commerce`) masih dibangun, jadi toko belum bisa mema
 
 Plugin ini adapter tanpa state yang mengimplementasikan kontrak `ShippingProvider` dari
 [`emdash-niaga-commerce-contracts`](https://github.com/baguskto/emdash-niaga-commerce/tree/main/packages/contracts).
+Versi 0.1.1 menyatakan contract `^0.3.0` (`emdash-niaga-commerce` 0.1.1); 0.1.0 untuk contract 0.2 (core 0.1.0).
 Semua data dan keputusan ada di core: core menyimpan cache ongkir, mengklaim pemesanan sebelum memanggil `book()`,
 menyimpan pengiriman, dan menggerakkan status pesanan dari webhook. Adapter hanya berbicara dengan Biteship lewat
 `fetch`, kredensial dan pengaturan yang diberikan core. Adapter tidak pernah mengimpor `cloudflare:workers` dan tidak
