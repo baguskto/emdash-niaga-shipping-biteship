@@ -1,8 +1,9 @@
 allowBuilds:
+  emdash-niaga-commerce-contracts@https://codeload.github.com/baguskto/emdash-niaga-commerce/tar.gz/0532aa99166193698c1e10581c5fefdfa5a52e93#path:/packages/contracts: set this to true or false
   esbuild: true
   workerd: true
-  # The contracts package comes from git until its first npm release; pnpm builds it (tsc) on install.
-  "emdash-niaga-commerce-contracts@https://codeload.github.com/baguskto/emdash-niaga-commerce/tar.gz/0532aa99166193698c1e10581c5fefdfa5a52e93#path:/packages/contracts": true
 minimumReleaseAgeExclude:
+  - emdash-niaga-commerce-contracts
   - '@emdash-cms/*'
   - emdash
+  - emdash-niaga-commerce-contracts@0.1.0
