@@ -1,0 +1,47 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sandbox:
+        description: Also run the Biteship sandbox tests (needs the BITESHIP_TEST_KEY secret, a biteship_test key)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - name: Unit and conformance tests (sandbox tests skip without a key)
+        run: pnpm test
+      - run: pnpm build
+      - run: npm pack --dry-run
+
+  sandbox:
+    if: github.event_name == 'workflow_dispatch' && inputs.sandbox
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Biteship sandbox (rates on four routes, book then cancel one order)
+        run: pnpm test:sandbox
+        env:
+          BITESHIP_TEST_KEY: ${{ secrets.BITESHIP_TEST_KEY }}
